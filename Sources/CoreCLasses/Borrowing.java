@@ -1,3 +1,5 @@
+package CoreCLasses;
+
 public class Borrowing {
     private int borrowingID;
     private int borrowingDate;

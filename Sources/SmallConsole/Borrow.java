@@ -1,3 +1,5 @@
+package SmallConsole;
+
 public class Borrow {
 
     public void borrowBook() {

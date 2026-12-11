@@ -1,3 +1,5 @@
+package CoreCLasses;
+
 public class Penalty {
     private int penaltyID;
     private double amount;

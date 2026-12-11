@@ -1,3 +1,5 @@
+package CoreCLasses;
+
 public class Student extends User {
     private String studentID;
 

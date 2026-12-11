@@ -1,3 +1,5 @@
+package ValidationClass;
+
 public class Administrator extends User {
 
     private int adminID;

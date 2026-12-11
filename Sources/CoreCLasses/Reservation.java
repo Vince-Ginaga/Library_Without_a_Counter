@@ -1,3 +1,5 @@
+package CoreCLasses;
+
 public class Reservation {
     private int reservationID;
     private int reservationDate;

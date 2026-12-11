@@ -1,3 +1,5 @@
+package CoreCLasses;
+
 public class Book {
     private int bookID;
     private String title;

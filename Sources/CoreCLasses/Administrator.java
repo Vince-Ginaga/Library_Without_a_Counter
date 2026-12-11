@@ -1,3 +1,5 @@
+package CoreCLasses;
+
 public class Administrator extends User {
     private int adminID;
 

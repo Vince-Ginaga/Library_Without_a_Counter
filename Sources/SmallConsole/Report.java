@@ -1,3 +1,5 @@
+package SmallConsole;
+
 public class Report {
 
     public void generateReport() {

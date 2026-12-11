@@ -1,3 +1,5 @@
+package ValidationClass;
+
 public class Penalty {
 
     private int penaltyID;

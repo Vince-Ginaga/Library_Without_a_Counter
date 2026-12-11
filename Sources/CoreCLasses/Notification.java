@@ -1,3 +1,5 @@
+package CoreCLasses;
+
 public class Notification {
     private int notificationID;
     private int dateSent;

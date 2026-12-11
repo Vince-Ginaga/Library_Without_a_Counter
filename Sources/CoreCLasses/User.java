@@ -1,3 +1,5 @@
+package CoreCLasses;
+
 public class User {
 
     private int userID;

@@ -1,3 +1,5 @@
+package CoreCLasses;
+
 public class Report {
     private int reportID;
     private String reportType;

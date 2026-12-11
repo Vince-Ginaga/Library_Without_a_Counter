@@ -1,3 +1,5 @@
+package SmallConsole;
+
 public class User {
 
     public void login() {
