@@ -1,30 +1,43 @@
+package edu.library.features;
+
+import edu.library.model.LibraryUser;
+
+/** User role and profile display helpers. */
 public class User {
-
-    private int userId;
-    private String name;
-    private String username;
-    private String password;
-
-    public User(int userId, String name, String username, String password) {
-        this.userId = userId;
-        this.name = name;
-        this.username = username;
-        this.password = password;
+    public boolean isValid(LibraryUser user) {
+        return user != null && user.getUserId() > 0 && !user.getUsername().isBlank();
     }
-
-    public int getUserId() {
-        return userId;
+    public boolean isStudent(LibraryUser user) {
+        return isValid(user) && !user.isLibrarian();
     }
-
-    public String getName() {
-        return name;
+    public boolean isLibrarian(LibraryUser user) {
+        return isValid(user) && user.isLibrarian();
     }
-
-    public String getUsername() {
-        return username;
+    public String displayName(LibraryUser user) {
+        return isValid(user) ? user.getName() : "Guest";
     }
-
-    public String getPassword() {
-        return password;
+    public String displayId(LibraryUser user) {
+        return isValid(user) ? user.getUsername() : "—";
     }
+    public String roleLabel(LibraryUser user) {
+        if (!isValid(user)) return "Guest";
+        return user.isLibrarian() ? "Librarian" : "Student";
+    }
+    public boolean sameAccount(LibraryUser first, LibraryUser second) {
+        return isValid(first) && isValid(second) && first.getUserId() == second.getUserId();
+    }
+    public boolean canManageBooks(LibraryUser user) { return isLibrarian(user); }
+    public boolean canBorrowBooks(LibraryUser user) { return isStudent(user); }
+    public boolean canInspectReturns(LibraryUser user) { return isLibrarian(user); }
+    public boolean canPayFees(LibraryUser user) { return isStudent(user); }
+
+    public String profileSummary(LibraryUser user) {
+        if (!isValid(user)) return "No signed-in account";
+        return displayName(user) + " (" + displayId(user) + ")";
+    }
+    public boolean hasStudentPermissions(LibraryUser user) { return isStudent(user); }
+    public boolean hasStaffPermissions(LibraryUser user) { return isLibrarian(user); }
+    public String accountType(LibraryUser user) { return roleLabel(user); }
+    public boolean validIdFormat(String id) { return id != null && !id.isBlank(); }
+    public boolean validName(String name) { return name != null && !name.isBlank(); }
 }

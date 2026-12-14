@@ -1,1 +1,178 @@
-<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Library Without a Counter</title><link rel="stylesheet" th:href="@{/css/style.css}"></head><body><div class="app-shell"><aside class="sidebar"><a class="side-logo" href="/dashboard"><span class="brand-mark small">L</span><span>Library<span class="logo-sub">without a counter</span></span></a><p class="nav-label">Menu</p><a class="nav" href="/dashboard">▦ <span>Dashboard</span></a><a class="nav" href="/books">▤ <span>Book catalogue</span></a><a class="nav" href="/history" th:if="${!user.librarian}">◷ <span>Borrowing history</span></a><div class="sidebar-bottom"><div class="avatar" th:text="${#strings.substring(user.name,0,1).toUpperCase()}">U</div><div class="user-mini"><b th:text="${user.name}">User</b><small th:text="${user.username}">ID</small></div><a class="logout" href="/logout">↗</a></div></aside><main class="main"><header class="topbar"><div><span class="eyebrow">Book information</span><h2>Book details</h2></div><a class="top-link" href="/books">← Back to catalogue</a></header><section class="panel" style="padding:28px;max-width:760px"><span class="pill" th:text="${book.category}">Category</span><h1 th:text="${book.title}">Book title</h1><p class="muted" th:text="'by '+${book.author}">Author</p><div class="table-wrap"><table><tbody><tr><th>Book ID</th><td th:text="'BK-'+${book.bookId}">BK-001</td></tr><tr><th>Author</th><td th:text="${book.author}">Author</td></tr><tr><th>Category</th><td th:text="${book.category}">Category</td></tr><tr><th>Date created</th><td th:text="${book.dateCreated}">Date</td></tr><tr><th>Total copies</th><td th:text="${book.totalCopies}">3</td></tr><tr><th>Available copies</th><td th:text="${book.availableCopies}">3</td></tr><tr><th>Borrowed copies</th><td th:text="${book.borrowedCopies}">0</td></tr><tr><th>Damaged copies</th><td th:text="${book.damagedCopies}">0</td></tr></tbody></table></div><form th:if="${!user.librarian and book.available}" th:action="@{/books/{id}/borrow(id=${book.bookId})}" method="post" style="margin-top:20px"><button class="primary">Borrow this book</button></form><p th:if="${!book.available}" class="muted">No copies are currently available.</p></section><footer>Library Without a Counter</footer></main></div></body></html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            Library Without a Counter
+        </title>
+        <link rel="stylesheet" th:href="@{/css/style.css}">
+    </head>
+    <body>
+        <div class="app-shell">
+            <aside class="sidebar">
+                <a class="side-logo" href="/dashboard">
+                    <span class="brand-mark small">
+                        L
+                    </span>
+                    <span>
+                        Library
+                        <span class="logo-sub">
+                            without a counter
+                        </span>
+                    </span>
+                </a>
+                <p class="nav-label">
+                    Menu
+                </p>
+                <a class="nav" href="/dashboard">
+                    ▦
+                    <span>
+                        Dashboard
+                    </span>
+                </a>
+                <a class="nav" href="/books">
+                    ▤
+                    <span>
+                        Book catalogue
+                    </span>
+                </a>
+                <a class="nav" href="/history" th:if="${!user.librarian}">
+                    ◷
+                    <span>
+                        Borrowing history
+                    </span>
+                </a>
+                <div class="sidebar-bottom">
+                    <div class="avatar" th:text="${#strings.substring(user.name,0,1).toUpperCase()}">
+                        U
+                    </div>
+                    <div class="user-mini">
+                        <b th:text="${user.name}">
+                            User
+                        </b>
+                        <small th:text="${user.username}">
+                            ID
+                        </small>
+                    </div>
+                    <a class="logout" href="/logout">
+                        ↗
+                    </a>
+                </div>
+            </aside>
+            <main class="main">
+                <header class="topbar">
+                    <div>
+                        <span class="eyebrow">
+                            Book information
+                        </span>
+                        <h2>
+                            Book details
+                        </h2>
+                    </div>
+                    <a class="top-link" href="/books">
+                        ← Back to catalogue
+                    </a>
+                </header>
+                <section class="panel" style="padding:28px;max-width:760px">
+                    <span class="pill" th:text="${book.category}">
+                        Category
+                    </span>
+                    <h1 th:text="${book.title}">
+                        Book title
+                    </h1>
+                    <p class="muted" th:text="'by '+${book.author}">
+                        Author
+                    </p>
+                    <div class="table-wrap">
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <th>
+                                        Book ID
+                                    </th>
+                                    <td th:text="'BK-'+${book.bookId}">
+                                        BK-001
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        Author
+                                    </th>
+                                    <td th:text="${book.author}">
+                                        Author
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        Category
+                                    </th>
+                                    <td th:text="${book.category}">
+                                        Category
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        Date created
+                                    </th>
+                                    <td th:text="${book.dateCreated}">
+                                        Date
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        Total copies
+                                    </th>
+                                    <td th:text="${book.totalCopies}">
+                                        3
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        Available copies
+                                    </th>
+                                    <td th:text="${book.availableCopies}">
+                                        3
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        Borrowed copies
+                                    </th>
+                                    <td th:text="${book.borrowedCopies}">
+                                        0
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        Damaged copies
+                                    </th>
+                                    <td th:text="${book.damagedCopies}">
+                                        0
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <form th:if="${!user.librarian and book.available}" th:action="@{/books/{id}/borrow(id=${book.bookId})}" method="post" style="margin-top:20px">
+                        <button class="primary">
+                            Borrow this book
+                        </button>
+                    </form>
+                    <div th:if="${!book.available and !user.librarian}" style="margin-top:20px">
+                        <p class="muted">
+                            No copies are currently available. You can reserve this book.
+                        </p>
+                        <form method="post" th:action="@{/books/{id}/reserve(id=${book.bookId})}">
+                            <button class="outline">
+                                Reserve this book
+                            </button>
+                        </form>
+                    </div>
+                </section>
+                <footer>
+                    Library Without a Counter
+                </footer>
+            </main>
+        </div>
+    </body>
+</html>

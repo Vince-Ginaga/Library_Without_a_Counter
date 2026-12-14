@@ -1,29 +1,42 @@
+package edu.library.features;
+
+import edu.library.model.Book;
+import edu.library.model.TransactionRecord;
+
+import java.util.Collection;
+
+/** Summary calculations used by student and librarian reports. */
 public class Report {
-
-    public static void displayReport(User user) {
-
-        int totalBorrowed = 0;
-        int totalReturned = 0;
-
-        System.out.println("\n===== BORROWING REPORT =====");
-
-        for (BorrowBookHistory.Record record :
-             BorrowBookHistory.history) {
-
-            if (record.user.getUserId() == user.getUserId()) {
-
-                if (record.status.equals("Borrowed")) {
-                    totalBorrowed++;
-                } else if (record.status.equals("Returned")) {
-                    totalReturned++;
-                }
-            }
-        }
-
-        System.out.println("User: " + user.getName());
-        System.out.println("Currently Borrowed: " + totalBorrowed);
-        System.out.println("Total Returned: " + totalReturned);
-        System.out.println("Total Transactions: " +
-                           (totalBorrowed + totalReturned));
+    public long titleCount(Collection<Book> books) { return books == null ? 0 : books.size(); }
+    public long copyCount(Collection<Book> books) {
+        return books == null ? 0 : books.stream().mapToLong(Book::getTotalCopies).sum();
     }
+    public long availableCount(Collection<Book> books) {
+        return books == null ? 0 : books.stream().mapToLong(Book::getAvailableCopies).sum();
+    }
+    public long borrowedCount(Collection<Book> books) {
+        return books == null ? 0 : books.stream().mapToLong(Book::getBorrowedCopies).sum();
+    }
+    public long damagedCount(Collection<Book> books) {
+        return books == null ? 0 : books.stream().mapToLong(Book::getDamagedCopies).sum();
+    }
+    public long returnedCount(Collection<TransactionRecord> records) {
+        if (records == null) return 0;
+        return records.stream().filter(item -> item.getStatus().equals("Returned")).count();
+    }
+    public long pendingInspectionCount(Collection<TransactionRecord> records) {
+        if (records == null) return 0;
+        return records.stream().filter(item -> item.getStatus().equals("Pending Inspection")).count();
+    }
+    public double collectedFees(Collection<TransactionRecord> records) {
+        if (records == null) return 0;
+        return records.stream().filter(TransactionRecord::isPaid)
+                .mapToDouble(TransactionRecord::getPaidAmount).sum();
+    }
+    public double outstandingFees(Collection<TransactionRecord> records) {
+        if (records == null) return 0;
+        return records.stream().filter(TransactionRecord::isPaymentRequired)
+                .filter(item -> !item.isPaid()).mapToDouble(TransactionRecord::getAmountDue).sum();
+    }
+    public boolean isEmpty(Collection<?> values) { return values == null || values.isEmpty(); }
 }

@@ -1,41 +1,44 @@
-import java.util.Scanner;
+package edu.library.features;
 
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+import java.util.List;
 
-        App.initializeBooks();
-
-        while (true) {
-            System.out.println("\n===== LIBRARY MANAGEMENT SYSTEM =====");
-            System.out.println("1. Login");
-            System.out.println("2. Register");
-            System.out.println("3. Exit");
-            System.out.print("Enter choice: ");
-
-            int choice = App.getChoice(sc);
-
-            switch (choice) {
-                case 1:
-                    User user = Login.login(sc);
-
-                    if (user != null) {
-                        App.libraryMenu(user, sc);
-                    }
-                    break;
-
-                case 2:
-                    Register.register(sc);
-                    break;
-
-                case 3:
-                    System.out.println("Thank you for using the system!");
-                    sc.close();
-                    return;
-
-                default:
-                    System.out.println("Invalid choice.");
-            }
-        }
+/** Shared application rules used by the web and console entry points. */
+public final class Main {
+    private Main() { }
+    public static List<String> supportedCategories() {
+        return List.of("History", "Science", "Mathematics", "Programming and IT",
+                "Communication", "Literature", "Arts and Culture",
+                "Business and Economics", "Education", "General Knowledge");
     }
+    public static boolean isValidCategory(String category) {
+        if (category == null) return false;
+        return supportedCategories().stream().anyMatch(item -> item.equalsIgnoreCase(category.trim()));
+    }
+    public static String cleanSearchTerm(String search) {
+        return search == null ? "" : search.trim().toLowerCase();
+    }
+    public static boolean hasSearchTerm(String search) {
+        return search != null && !search.isBlank();
+    }
+    public static String applicationTitle() {
+        return "Library Without a Counter";
+    }
+    public static String studentDashboardPath() { return "/dashboard"; }
+    public static String librarianDashboardPath() { return "/dashboard"; }
+    public static String cataloguePath() { return "/books"; }
+    public static String historyPath() { return "/history"; }
+    public static String loginPath() { return "/login"; }
+    public static String registerPath() { return "/register"; }
+    public static boolean isStudentRole(String role) {
+        return role != null && role.equalsIgnoreCase("STUDENT");
+    }
+    public static boolean isLibrarianRole(String role) {
+        return role != null && role.equalsIgnoreCase("LIBRARIAN");
+    }
+
+    public static String borrowPath(int bookId) { return "/books/" + bookId + "/borrow"; }
+    public static String reservePath(int bookId) { return "/books/" + bookId + "/reserve"; }
+    public static String ticketPath(int transactionId) { return "/ticket/" + transactionId; }
+    public static String librarianBookPath() { return "/librarian/books/new"; }
+    public static String reportPath() { return "/report"; }
 }

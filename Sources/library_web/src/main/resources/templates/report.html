@@ -1,1 +1,105 @@
-<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Library Without a Counter</title><link rel="stylesheet" th:href="@{/css/style.css}"></head><body><div class="app-shell"><aside class="sidebar"><a class="side-logo" href="/dashboard"><span class="brand-mark small">L</span><span>Library<span class="logo-sub">without a counter</span></span></a><p class="nav-label">Menu</p><a class="nav" href="/dashboard">▦ <span>Dashboard</span></a><a class="nav" href="/books">▤ <span>Book catalogue</span></a><a class="nav" href="/history" th:if="${!user.librarian}">◷ <span>Borrowing history</span></a><div class="sidebar-bottom"><div class="avatar" th:text="${#strings.substring(user.name,0,1).toUpperCase()}">U</div><div class="user-mini"><b th:text="${user.name}">User</b><small th:text="${user.username}">ID</small></div><a class="logout" href="/logout">↗</a></div></aside><main class="main"><header class="topbar"><div><span class="eyebrow">Personal summary</span><h2>My report</h2></div></header><section class="stats"><article class="stat"><p>Active loans</p><strong th:text="${borrowed}">0</strong></article><article class="stat"><p>Returned books</p><strong th:text="${returned}">0</strong></article><article class="stat"><p>Total transactions</p><strong th:text="${borrowed+returned}">0</strong></article></section><p class="hint">Late returns are charged ₱20 per day in this sample version.</p></main></div></body></html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            Library Without a Counter
+        </title>
+        <link rel="stylesheet" th:href="@{/css/style.css}">
+    </head>
+    <body>
+        <div class="app-shell">
+            <aside class="sidebar">
+                <a class="side-logo" href="/dashboard">
+                    <span class="brand-mark small">
+                        L
+                    </span>
+                    <span>
+                        Library
+                        <span class="logo-sub">
+                            without a counter
+                        </span>
+                    </span>
+                </a>
+                <p class="nav-label">
+                    Menu
+                </p>
+                <a class="nav" href="/dashboard">
+                    ▦
+                    <span>
+                        Dashboard
+                    </span>
+                </a>
+                <a class="nav" href="/books">
+                    ▤
+                    <span>
+                        Book catalogue
+                    </span>
+                </a>
+                <a class="nav" href="/history" th:if="${!user.librarian}">
+                    ◷
+                    <span>
+                        Borrowing history
+                    </span>
+                </a>
+                <div class="sidebar-bottom">
+                    <div class="avatar" th:text="${#strings.substring(user.name,0,1).toUpperCase()}">
+                        U
+                    </div>
+                    <div class="user-mini">
+                        <b th:text="${user.name}">
+                            User
+                        </b>
+                        <small th:text="${user.username}">
+                            ID
+                        </small>
+                    </div>
+                    <a class="logout" href="/logout">
+                        ↗
+                    </a>
+                </div>
+            </aside>
+            <main class="main">
+                <header class="topbar">
+                    <div>
+                        <span class="eyebrow">
+                            Personal summary
+                        </span>
+                        <h2>
+                            My report
+                        </h2>
+                    </div>
+                </header>
+                <section class="stats">
+                    <article class="stat">
+                        <p>
+                            Active loans
+                        </p>
+                        <strong th:text="${borrowed}">
+                            0
+                        </strong>
+                    </article>
+                    <article class="stat">
+                        <p>
+                            Returned books
+                        </p>
+                        <strong th:text="${returned}">
+                            0
+                        </strong>
+                    </article>
+                    <article class="stat">
+                        <p>
+                            Total transactions
+                        </p>
+                        <strong th:text="${borrowed+returned}">
+                            0
+                        </strong>
+                    </article>
+                </section>
+                <p class="hint">
+                    Late returns are charged ₱20 per day in this sample version.
+                </p>
+            </main>
+        </div>
+    </body>
+</html>

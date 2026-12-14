@@ -1,1 +1,366 @@
-<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Library Without a Counter</title><link rel="stylesheet" th:href="@{/css/style.css}"></head><body><div class="app-shell"><aside class="sidebar"><a class="side-logo" href="/dashboard"><span class="brand-mark small">L</span><span>Library<span class="logo-sub">without a counter</span></span></a><p class="nav-label">Menu</p><a class="nav" href="/dashboard">▦ <span>Dashboard</span></a><a class="nav" href="/books">▤ <span>Book catalogue</span></a><a class="nav" href="/history" th:if="${!user.librarian}">◷ <span>Borrowing history</span></a><div class="sidebar-bottom"><div class="avatar" th:text="${#strings.substring(user.name,0,1).toUpperCase()}">U</div><div class="user-mini"><b th:text="${user.name}">User</b><small th:text="${user.username}">ID</small></div><a class="logout" href="/logout">↗</a></div></aside><main class="main"><header class="topbar"><div><span class="eyebrow">Librarian portal</span><h2>Dashboard</h2></div><span class="top-user">Signed in as <b th:text="${user.name}">Librarian</b></span></header><div class="alert notice" th:if="${param.notice}" th:text="${param.notice[0]}"></div><section class="page-intro"><div><h1>Library overview</h1><p>Manage books, copies, and return inspections.</p></div><a class="primary" href="/librarian/books/new">Add a book</a></section><section class="stats"><article class="stat"><p>Book titles</p><strong th:text="${totalTitles}">20</strong></article><article class="stat"><p>Total copies</p><strong th:text="${totalCopies}">50</strong></article><article class="stat"><p>Available copies</p><strong th:text="${available}">40</strong></article><article class="stat"><p>Borrowed copies</p><strong th:text="${borrowed}">10</strong></article></section><section class="section-head"><div><p class="eyebrow">Needs attention</p><h2>Pending return inspections</h2></div></section><section class="panel"><div class="empty" th:if="${#lists.isEmpty(pending)}"><h3>No pending returns</h3><p>Return requests will appear here.</p></div><div class="table-wrap" th:unless="${#lists.isEmpty(pending)}"><table><thead><tr><th>Student</th><th>Book</th><th>Returned on</th><th>Inspection</th></tr></thead><tbody><tr th:each="r : ${pending}"><td th:text="${r.user.name}+' ('+${r.user.username}+')'">Student</td><td th:text="${r.book.title}">Book</td><td th:text="${r.returnedOn}">Date</td><td><form method="post" th:action="@{/librarian/returns/{id}/inspect(id=${r.transactionId})}" style="display:flex;gap:8px"><button class="primary small-btn" name="damaged" value="false">Good</button><button class="outline small-btn" name="damaged" value="true">Damaged</button></form></td></tr></tbody></table></div></section><section class="section-head"><div><p class="eyebrow">Inventory</p><h2>Book copies</h2></div><a href="/books" class="text-link">Open catalogue →</a></section><section class="panel"><div class="table-wrap"><table><thead><tr><th>Book</th><th>Category</th><th>Available</th><th>Total</th><th>Add copies</th></tr></thead><tbody><tr th:each="b : ${books}"><td th:text="${b.title}">Title</td><td th:text="${b.category}">Category</td><td th:text="${b.availableCopies}">2</td><td th:text="${b.totalCopies}">3</td><td><form method="post" th:action="@{/librarian/books/{id}/copies(id=${b.bookId})}" style="display:flex;gap:6px"><input type="number" name="copies" min="1" value="1" style="width:65px"><button class="outline tiny-btn">Add</button></form></td></tr></tbody></table></div></section><footer>Library Without a Counter</footer></main></div></body></html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            Library Without a Counter
+        </title>
+        <link rel="stylesheet" th:href="@{/css/style.css}">
+    </head>
+    <body>
+        <div class="app-shell">
+            <aside class="sidebar">
+                <a class="side-logo" href="/dashboard">
+                    <span class="brand-mark small">
+                        L
+                    </span>
+                    <span>
+                        Library
+                        <span class="logo-sub">
+                            without a counter
+                        </span>
+                    </span>
+                </a>
+                <p class="nav-label">
+                    Menu
+                </p>
+                <a class="nav" href="/dashboard">
+                    ▦
+                    <span>
+                        Dashboard
+                    </span>
+                </a>
+                <a class="nav" href="/books">
+                    ▤
+                    <span>
+                        Book catalogue
+                    </span>
+                </a>
+                <a class="nav" href="/history" th:if="${!user.librarian}">
+                    ◷
+                    <span>
+                        Borrowing history
+                    </span>
+                </a>
+                <div class="sidebar-bottom">
+                    <div class="avatar" th:text="${#strings.substring(user.name,0,1).toUpperCase()}">
+                        U
+                    </div>
+                    <div class="user-mini">
+                        <b th:text="${user.name}">
+                            User
+                        </b>
+                        <small th:text="${user.username}">
+                            ID
+                        </small>
+                    </div>
+                    <a class="logout" href="/logout">
+                        ↗
+                    </a>
+                </div>
+            </aside>
+            <main class="main">
+                <header class="topbar">
+                    <div>
+                        <span class="eyebrow">
+                            Librarian portal
+                        </span>
+                        <h2>
+                            Dashboard
+                        </h2>
+                    </div>
+                    <span class="top-user">
+                        Signed in as
+                        <b th:text="${user.name}">
+                            Librarian
+                        </b>
+                    </span>
+                </header>
+                <div class="alert notice" th:if="${param.notice}" th:text="${param.notice[0]}">
+                </div>
+                <section class="page-intro">
+                    <div>
+                        <h1>
+                            Library overview
+                        </h1>
+                        <p>
+                            Manage books, copies, and return inspections.
+                        </p>
+                    </div>
+                    <a class="primary" href="/librarian/books/new">
+                        Add a book
+                    </a>
+                </section>
+                <section class="stats">
+                    <article class="stat">
+                        <p>
+                            Book titles
+                        </p>
+                        <strong th:text="${totalTitles}">
+                            20
+                        </strong>
+                    </article>
+                    <article class="stat">
+                        <p>
+                            Total copies
+                        </p>
+                        <strong th:text="${totalCopies}">
+                            50
+                        </strong>
+                    </article>
+                    <article class="stat">
+                        <p>
+                            Available copies
+                        </p>
+                        <strong th:text="${available}">
+                            40
+                        </strong>
+                    </article>
+                    <article class="stat">
+                        <p>
+                            Borrowed copies
+                        </p>
+                        <strong th:text="${borrowed}">
+                            10
+                        </strong>
+                    </article>
+                </section>
+                <section class="section-head">
+                    <div>
+                        <p class="eyebrow">
+                            Needs attention
+                        </p>
+                        <h2>
+                            Pending return inspections
+                        </h2>
+                    </div>
+                </section>
+                <section class="panel">
+                    <div class="empty" th:if="${#lists.isEmpty(pending)}">
+                        <h3>
+                            No pending returns
+                        </h3>
+                        <p>
+                            Return requests will appear here.
+                        </p>
+                    </div>
+                    <div class="table-wrap" th:unless="${#lists.isEmpty(pending)}">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>
+                                        Student
+                                    </th>
+                                    <th>
+                                        Book
+                                    </th>
+                                    <th>
+                                        Returned on
+                                    </th>
+                                    <th>
+                                        Inspection
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="r : ${pending}">
+                                    <td th:text="${r.user.name}+' ('+${r.user.username}+')'">
+                                        Student
+                                    </td>
+                                    <td th:text="${r.book.title}">
+                                        Book
+                                    </td>
+                                    <td th:text="${r.returnedOn}">
+                                        Date
+                                    </td>
+                                    <td>
+                                        <form method="post" th:action="@{/librarian/returns/{id}/inspect(id=${r.transactionId})}" style="display:flex;gap:8px">
+                                            <button class="primary small-btn" name="damaged" value="false">
+                                                Good
+                                            </button>
+                                            <button class="outline small-btn" name="damaged" value="true">
+                                                Damaged
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <section class="section-head">
+                    <div>
+                        <p class="eyebrow">
+                            Completed returns
+                        </p>
+                        <h2>
+                            Returned book history
+                        </h2>
+                        <p>
+                            Review the student, book condition, fees, and payment status.
+                        </p>
+                    </div>
+                </section>
+                <section class="panel">
+                    <div class="empty" th:if="${#lists.isEmpty(returnedHistory)}">
+                        <h3>
+                            No returned books yet
+                        </h3>
+                        <p>
+                            Inspected returns will appear here.
+                        </p>
+                    </div>
+                    <div class="table-wrap" th:unless="${#lists.isEmpty(returnedHistory)}">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>
+                                        Student
+                                    </th>
+                                    <th>
+                                        Student ID
+                                    </th>
+                                    <th>
+                                        Book ID
+                                    </th>
+                                    <th>
+                                        Book
+                                    </th>
+                                    <th>
+                                        Returned on
+                                    </th>
+                                    <th>
+                                        Condition
+                                    </th>
+                                    <th>
+                                        Overdue
+                                    </th>
+                                    <th>
+                                        Damage
+                                    </th>
+                                    <th>
+                                        Total fee
+                                    </th>
+                                    <th>
+                                        Payment status
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="r : ${returnedHistory}">
+                                    <td th:text="${r.user.name}">
+                                        Student
+                                    </td>
+                                    <td th:text="${r.user.username}">
+                                        ID
+                                    </td>
+                                    <td th:text="${r.book.bookId}">
+                                        Book ID
+                                    </td>
+                                    <td th:text="${r.book.title}">
+                                        Book
+                                    </td>
+                                    <td th:text="${r.returnedOn}">
+                                        Date
+                                    </td>
+                                    <td th:text="${r.condition}">
+                                        Condition
+                                    </td>
+                                    <td th:text="'₱'+${#numbers.formatDecimal(r.overdueFee,1,0)}">
+                                        ₱0
+                                    </td>
+                                    <td th:text="'₱'+${#numbers.formatDecimal(r.damageFee,1,0)}">
+                                        ₱0
+                                    </td>
+                                    <td th:text="'₱'+${#numbers.formatDecimal(r.totalFee,1,0)}">
+                                        ₱0
+                                    </td>
+                                    <td>
+                                        <span th:if="${r.paid}" th:text="'Paid ₱'+${#numbers.formatDecimal(r.paidAmount,1,0)}">
+                                            Paid
+                                        </span>
+                                        <span th:if="${r.paymentRequired and !r.paid}">
+                                            Not paid — ₱
+                                            <span th:text="${#numbers.formatDecimal(r.amountDue,1,0)}">
+                                                50
+                                            </span>
+                                            pending
+                                        </span>
+                                        <span th:if="${!r.paymentRequired}">
+                                            No fee
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <section class="section-head">
+                    <div>
+                        <p class="eyebrow">
+                            Inventory
+                        </p>
+                        <h2>
+                            Book copies
+                        </h2>
+                    </div>
+                    <a href="/books" class="text-link">
+                        Open catalogue →
+                    </a>
+                </section>
+                <section class="panel">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>
+                                        Book
+                                    </th>
+                                    <th>
+                                        Category
+                                    </th>
+                                    <th>
+                                        Available
+                                    </th>
+                                    <th>
+                                        Total
+                                    </th>
+                                    <th>
+                                        Add copies
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="b : ${books}">
+                                    <td th:text="${b.title}">
+                                        Title
+                                    </td>
+                                    <td th:text="${b.category}">
+                                        Category
+                                    </td>
+                                    <td th:text="${b.availableCopies}">
+                                        2
+                                    </td>
+                                    <td th:text="${b.totalCopies}">
+                                        3
+                                    </td>
+                                    <td>
+                                        <form method="post" th:action="@{/librarian/books/{id}/copies(id=${b.bookId})}" style="display:flex;gap:6px">
+                                            <input type="number" name="copies" min="1" value="1" style="width:65px">
+                                            <button class="outline tiny-btn">
+                                                Add
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <footer>
+                    Library Without a Counter
+                </footer>
+            </main>
+        </div>
+    </body>
+</html>
