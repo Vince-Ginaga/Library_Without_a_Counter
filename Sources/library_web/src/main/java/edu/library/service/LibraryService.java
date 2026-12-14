@@ -1,54 +1,30 @@
 package edu.library.service;
-import edu.library.model.*;
-import org.springframework.stereotype.Service;
-import java.util.*;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.stream.Collectors;
-@Service
-public class LibraryService {
- private final List<Book> books=new ArrayList<>(); private final List<LibraryUser> users=new ArrayList<>();
- private final List<TransactionRecord> history=new ArrayList<>();
- private final AtomicInteger userIds=new AtomicInteger(1), transactionIds=new AtomicInteger(1);
- public LibraryService(){ seed(); }
- private void seed(){
- String[][] rows={
- {"Introduction to Programming","Programming Fundamentals"},{"Programming Logic and Design","Programming Fundamentals"},{"Computer Programming Fundamentals","Programming Fundamentals"},{"Starting Out with Programming Logic and Design","Programming Fundamentals"},{"Think Like a Programmer","Programming Fundamentals"},
- {"Java Programming","Java Programming"},{"Head First Java","Java Programming"},{"Effective Java","Java Programming"},{"Java: The Complete Reference","Java Programming"},{"Core Java Volume I","Java Programming"},
- {"Python Crash Course","Python Programming"},{"Automate the Boring Stuff with Python","Python Programming"},{"Learning Python","Python Programming"},{"Think Python","Python Programming"},{"Python for Data Analysis","Python Programming"},
- {"The C Programming Language","C and C++ Programming"},{"C Programming: A Modern Approach","C and C++ Programming"},{"C++ Primer","C and C++ Programming"},{"Programming: Principles and Practice Using C++","C and C++ Programming"},{"Effective Modern C++","C and C++ Programming"},
- {"HTML and CSS: Design and Build Websites","Web Development"},{"Learning Web Design","Web Development"},{"JavaScript and JQuery","Web Development"},{"Eloquent JavaScript","Web Development"},{"PHP and MySQL Web Development","Web Development"},
- {"Introduction to Algorithms","Data Structures and Algorithms"},{"Data Structures and Algorithms in Java","Data Structures and Algorithms"},{"Grokking Algorithms","Data Structures and Algorithms"},{"Algorithms","Data Structures and Algorithms"},{"The Algorithm Design Manual","Data Structures and Algorithms"},
- {"Head First Object-Oriented Analysis and Design","Object-Oriented Programming"},{"Object-Oriented Programming in C++","Object-Oriented Programming"},{"Applying UML and Patterns","Object-Oriented Programming"},{"Design Patterns","Object-Oriented Programming"},{"Object-Oriented Software Engineering","Object-Oriented Programming"},
- {"Clean Code","Software Engineering"},{"The Pragmatic Programmer","Software Engineering"},{"Code Complete","Software Engineering"},{"Software Engineering","Software Engineering"},{"Refactoring","Software Engineering"},
- {"Android Programming: The Big Nerd Ranch Guide","Mobile App Development"},{"Head First Android Development","Mobile App Development"},{"iOS Programming: The Big Nerd Ranch Guide","Mobile App Development"},{"Kotlin Programming: The Big Nerd Ranch Guide","Mobile App Development"},{"Flutter for Beginners","Mobile App Development"},
- {"Artificial Intelligence: A Modern Approach","Artificial Intelligence and Machine Learning"},{"Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow","Artificial Intelligence and Machine Learning"},{"Deep Learning","Artificial Intelligence and Machine Learning"},{"Machine Learning for Beginners","Artificial Intelligence and Machine Learning"},{"Python Machine Learning","Artificial Intelligence and Machine Learning"}};
- for(int i=0;i<rows.length;i++) books.add(new Book(i+1,rows[i][0],rows[i][1]));
- }
- public List<Book> getBooks(){return books;}
- public List<Book> search(String q,String genre,String status){return books.stream().filter(b->q==null||q.isBlank()||b.getTitle().toLowerCase().contains(q.toLowerCase())||b.getGenre().toLowerCase().contains(q.toLowerCase())).filter(b->genre==null||genre.isBlank()||b.getGenre().equals(genre)).filter(b->status==null||status.isBlank()||b.getStatus().equals(status)).collect(Collectors.toList());}
- public List<String> getGenres(){return books.stream().map(Book::getGenre).distinct().sorted().toList();}
- public synchronized String register(String name,String username,String password){
- if(name==null||name.isBlank()||username==null||username.isBlank()||password==null||password.isBlank())return "All fields are required.";
- if(users.stream().anyMatch(u->u.getUsername().equalsIgnoreCase(username.trim())))return "Username already exists.";
- users.add(new LibraryUser(userIds.getAndIncrement(),name.trim(),username.trim(),password)); return "Registration successful. You can now log in.";
- }
- public LibraryUser login(String username,String password){return users.stream().filter(u->u.getUsername().equalsIgnoreCase(username==null?"":username.trim())&&u.passwordMatches(password==null?"":password)).findFirst().orElse(null);}
- public synchronized String borrow(LibraryUser user,int id){
- Book b=find(id); if(b==null)return "Book not found."; if(!b.isAvailable())return "This book is not available.";
- if(!b.getReservedBy().isEmpty()&&!b.getReservedBy().equals(user.getUsername()))return "This book is reserved by another user.";
- b.setAvailable(false);b.setReservedBy("");history.add(new TransactionRecord(transactionIds.getAndIncrement(),user,b));return "Book borrowed successfully.";
- }
- public synchronized String reserve(LibraryUser user,int id){
- Book b=find(id);if(b==null)return "Book not found.";if(b.isAvailable())return "This book is available. You can borrow it instead of reserving.";
- if(!b.getReservedBy().isEmpty())return "This book already has a reservation.";b.setReservedBy(user.getUsername());return "Book reserved successfully.";
- }
- public synchronized String returnBook(LibraryUser user,int transactionId,int daysLate){
- if(daysLate<0)return "Days late cannot be negative.";
- TransactionRecord r=history.stream().filter(t->t.getTransactionId()==transactionId&&t.getUser().getUserId()==user.getUserId()&&t.getStatus().equals("Borrowed")).findFirst().orElse(null);
- if(r==null)return "Active transaction not found.";r.returned(daysLate);r.getBook().setAvailable(true);return "Book returned. Penalty: ₱"+String.format("%.2f",r.getPenalty());
- }
- public List<TransactionRecord> getHistory(LibraryUser user){return history.stream().filter(t->t.getUser().getUserId()==user.getUserId()).toList();}
- public long countBorrowed(LibraryUser u){return getHistory(u).stream().filter(t->t.getStatus().equals("Borrowed")).count();}
- public long countReturned(LibraryUser u){return getHistory(u).stream().filter(t->t.getStatus().equals("Returned")).count();}
- private Book find(int id){return books.stream().filter(b->b.getBookId()==id).findFirst().orElse(null);}
+import edu.library.model.*; import org.springframework.stereotype.Service; import java.util.*; import java.util.concurrent.atomic.AtomicInteger; import java.util.stream.Collectors;
+@Service public class LibraryService {
+ private final List<Book> books=new ArrayList<>(); private final List<LibraryUser> users=new ArrayList<>(); private final List<TransactionRecord> transactions=new ArrayList<>(); private final AtomicInteger userIds=new AtomicInteger(1),transactionIds=new AtomicInteger(1),bookIds=new AtomicInteger(1);
+ public LibraryService(){seed();}
+ private void seed(){String[][] data={
+ {"The Diary of a Young Girl","Anne Frank","History"},{"Guns, Germs, and Steel","Jared Diamond","History"},{"The Wright Brothers","David McCullough","History"},{"A People's History of the United States","Howard Zinn","History"},{"The Silk Roads","Peter Frankopan","History"},
+ {"A Brief History of Time","Stephen Hawking","Science"},{"The Selfish Gene","Richard Dawkins","Science"},{"Cosmos","Carl Sagan","Science"},{"The Gene: An Intimate History","Siddhartha Mukherjee","Science"},{"The Immortal Life of Henrietta Lacks","Rebecca Skloot","Science"},
+ {"How to Solve It","George Pólya","Mathematics"},{"The Art of Mathematics","Béla Bollobás","Mathematics"},{"Introduction to Linear Algebra","Gilbert Strang","Mathematics"},{"Calculus","James Stewart","Mathematics"},{"The Joy of x","Steven Strogatz","Mathematics"},
+ {"Java: The Complete Reference","Herbert Schildt","Programming and IT"},{"Clean Code","Robert C. Martin","Programming and IT"},{"Python Crash Course","Eric Matthes","Programming and IT"},{"The Pragmatic Programmer","Andrew Hunt and David Thomas","Programming and IT"},{"Computer Networking: A Top-Down Approach","James Kurose and Keith Ross","Programming and IT"},
+ {"The Elements of Style","William Strunk Jr. and E. B. White","Communication"},{"On Writing Well","William Zinsser","Communication"},{"Made to Stick","Chip Heath and Dan Heath","Communication"},{"Talk Like TED","Carmine Gallo","Communication"},{"The Art of Public Speaking","Stephen Lucas","Communication"},
+ {"Pride and Prejudice","Jane Austen","Literature"},{"To Kill a Mockingbird","Harper Lee","Literature"},{"The Great Gatsby","F. Scott Fitzgerald","Literature"},{"Noli Me Tangere","José Rizal","Literature"},{"The Little Prince","Antoine de Saint-Exupéry","Literature"},
+ {"The Story of Art","E. H. Gombrich","Arts and Culture"},{"Ways of Seeing","John Berger","Arts and Culture"},{"The Art Book","Phaidon Editors","Arts and Culture"},{"A World History of Art","Hugh Honour and John Fleming","Arts and Culture"},{"Filipino Heritage","Gilda Cordero-Fernando","Arts and Culture"},
+ {"The Lean Startup","Eric Ries","Business and Economics"},{"The Intelligent Investor","Benjamin Graham","Business and Economics"},{"Freakonomics","Steven D. Levitt and Stephen J. Dubner","Business and Economics"},{"Thinking, Fast and Slow","Daniel Kahneman","Business and Economics"},{"The Wealth of Nations","Adam Smith","Business and Economics"},
+ {"Pedagogy of the Oppressed","Paulo Freire","Education"},{"How Learning Works","Susan A. Ambrose et al.","Education"},{"The First Days of School","Harry K. Wong and Rosemary T. Wong","Education"},{"Mindset","Carol S. Dweck","Education"},{"The Courage to Teach","Parker J. Palmer","Education"},
+ {"The World Almanac","Multiple contributors","General Knowledge"},{"The Book of Why","Judea Pearl and Dana Mackenzie","General Knowledge"},{"Factfulness","Hans Rosling","General Knowledge"},{"The Guinness World Records","Guinness World Records","General Knowledge"},{"The Knowledge Book","National Geographic","General Knowledge"}};
+ for(int i=0;i<data.length;i++)books.add(new Book(bookIds.getAndIncrement(),data[i][0],data[i][1],data[i][2],2+(i%2)));}
+ public List<Book> getBooks(){return books;} public List<String> getCategories(){return books.stream().map(Book::getCategory).distinct().sorted().toList();}
+ public List<Book> search(String q,String category,String status){return books.stream().filter(b->q==null||q.isBlank()||b.getTitle().toLowerCase().contains(q.toLowerCase())||b.getAuthor().toLowerCase().contains(q.toLowerCase())||b.getCategory().toLowerCase().contains(q.toLowerCase())).filter(b->category==null||category.isBlank()||b.getCategory().equals(category)).filter(b->status==null||status.isBlank()||b.getStatus().equals(status)).collect(Collectors.toList());}
+ public Book findBook(int id){return books.stream().filter(b->b.getBookId()==id).findFirst().orElse(null);}
+ public synchronized String register(String role,String id,String name,String password){if(id==null||id.isBlank()||name==null||name.isBlank()||password==null||password.isBlank())return "Please complete all fields.";if(users.stream().anyMatch(u->u.getUsername().equalsIgnoreCase(id.trim())))return "This ID is already registered.";users.add(new LibraryUser(userIds.getAndIncrement(),name.trim(),id.trim(),password,role));return "Account created. You can now sign in.";}
+ public LibraryUser login(String id,String password,String role){return users.stream().filter(u->u.getUsername().equalsIgnoreCase(id==null?"":id.trim())&&u.passwordMatches(password==null?"":password)&&u.getRole().equals(role)).findFirst().orElse(null);}
+ public synchronized String borrow(LibraryUser user,int id){Book b=findBook(id);if(b==null)return "Book not found.";if(!b.isAvailable())return "No copies are currently available.";if(countBorrowed(user)>=3)return "You have reached the 3-book borrowing limit.";b.borrowCopy();transactions.add(new TransactionRecord(transactionIds.getAndIncrement(),user,b));return "Borrowing successful.";}
+ public synchronized String requestReturn(LibraryUser user,int tx){TransactionRecord r=transactions.stream().filter(t->t.getTransactionId()==tx&&t.getUser().getUserId()==user.getUserId()&&t.getStatus().equals("Borrowed")).findFirst().orElse(null);if(r==null)return "Active borrowing not found.";r.requestReturn();return "Return request sent. Please wait for librarian inspection.";}
+ public synchronized String inspect(int tx,boolean damaged){TransactionRecord r=transactions.stream().filter(t->t.getTransactionId()==tx&&t.getStatus().equals("Pending Inspection")).findFirst().orElse(null);if(r==null)return "Pending return not found.";r.inspect(damaged);return damaged?"Return completed. Book marked as damaged.":"Return completed. Copy is available again.";}
+ public synchronized String addBook(String title,String author,String category,int copies){if(title==null||title.isBlank()||author==null||author.isBlank()||category==null||category.isBlank()||copies<1)return "Enter valid book details and at least one copy.";books.add(new Book(bookIds.getAndIncrement(),title.trim(),author.trim(),category.trim(),copies));return "Book added.";}
+ public synchronized String addCopies(int id,int copies){Book b=findBook(id);if(b==null||copies<1)return "Invalid book or copy quantity.";b.addCopies(copies);return "Copies added.";}
+ public List<TransactionRecord> getHistory(LibraryUser u){return transactions.stream().filter(t->t.getUser().getUserId()==u.getUserId()).toList();} public List<TransactionRecord> getAllTransactions(){return transactions;} public List<TransactionRecord> getPendingReturns(){return transactions.stream().filter(t->t.getStatus().equals("Pending Inspection")).toList();}
+ public long countBorrowed(LibraryUser u){return getHistory(u).stream().filter(t->t.getStatus().equals("Borrowed")||t.getStatus().equals("Pending Inspection")).count();} public long countReturned(LibraryUser u){return getHistory(u).stream().filter(t->t.getStatus().equals("Returned")).count();} public long totalCopies(){return books.stream().mapToLong(Book::getTotalCopies).sum();} public long availableCopies(){return books.stream().mapToLong(Book::getAvailableCopies).sum();} public long borrowedCopies(){return books.stream().mapToLong(Book::getBorrowedCopies).sum();}
 }
