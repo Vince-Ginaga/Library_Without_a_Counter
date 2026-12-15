@@ -1,0 +1,23 @@
+SMARTSHELF CSV STORAGE
+
+The application reads and writes these editable files from the project root:
+
+resources/data/users.csv
+resources/data/books.csv
+resources/data/reservations.csv
+resources/data/transactions.csv
+
+Do not rename the files or remove their first header row.
+
+When you register, the account is saved to users.csv. Passwords are stored as SHA-256 hashes in the password_hash column, not as readable passwords.
+
+When a librarian adds a book or adds copies, books.csv is updated. Borrowing and return inspection also update the available, borrowed, and damaged copy counts in books.csv.
+
+When a student borrows a book, a transaction row is added to transactions.csv. A return request updates its status to Pending Inspection. A librarian's inspection updates it to Returned and saves the return date, condition, and applicable late fee.
+
+When a student reserves an unavailable book, a row is added to reservations.csv. Duplicate waiting reservations by the same student for the same book are prevented.
+
+The files are saved automatically after each successful action. Run the application from the library_web project folder so the relative resources/data path points to the correct files.
+
+Run:
+  mvn spring-boot:run
