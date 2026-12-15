@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Library Without a Counter
+  </title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+ </head>
+ <body>
+  <div class="app-shell">
+   <aside class="sidebar">
+    <a class="side-logo" href="/dashboard">
+     <span class="brand-mark small">
+      L
+     </span>
+     <span>
+      Library
+      <span class="logo-sub">
+       without a counter
+      </span>
+     </span>
+    </a>
+    <p class="nav-label">
+     Menu
+    </p>
+    <a class="nav" href="/dashboard">
+     ▦
+     <span>
+      Dashboard
+     </span>
+    </a>
+    <a class="nav" href="/books">
+     ▤
+     <span>
+      Book catalogue
+     </span>
+    </a>
+    <a class="nav" href="/history" th:if="${!user.librarian}">
+     ◷
+     <span>
+      Borrowing history
+     </span>
+    </a>
+    <div class="sidebar-bottom">
+     <div class="avatar" th:text="${#strings.substring(user.name,0,1).toUpperCase()}">
+      U
+     </div>
+     <div class="user-mini">
+      <b th:text="${user.name}">
+       User
+      </b>
+      <small th:text="${user.username}">
+       ID
+      </small>
+     </div>
+     <a class="logout" href="/logout">
+      ↗
+     </a>
+    </div>
+   </aside>
+   <main class="main">
+    <header class="topbar">
+     <div>
+      <span class="eyebrow">
+       Inventory
+      </span>
+      <h2>
+       Add a book
+      </h2>
+     </div>
+     <a class="top-link" href="/dashboard">
+      ← Dashboard
+     </a>
+    </header>
+    <section class="panel" style="padding:28px;max-width:650px">
+     <form action="/librarian/books" method="post">
+      <label>
+       Book title
+      </label>
+      <input name="title" placeholder="Enter book title" required=""/>
+      <label>
+       Author
+      </label>
+      <input name="author" placeholder="Enter author name" required=""/>
+      <label>
+       Category
+      </label>
+      <select name="category" required="">
+       <option>
+        History
+       </option>
+       <option>
+        Science
+       </option>
+       <option>
+        Mathematics
+       </option>
+       <option>
+        Programming and IT
+       </option>
+       <option>
+        Communication
+       </option>
+       <option>
+        Literature
+       </option>
+       <option>
+        Arts and Culture
+       </option>
+       <option>
+        Business and Economics
+       </option>
+       <option>
+        Education
+       </option>
+       <option>
+        General Knowledge
+       </option>
+       <option>
+        Other
+       </option>
+      </select>
+      <label>
+       Number of copies
+      </label>
+      <input max="100" min="1" name="copies" required="" type="number" value="3"/>
+      <button class="primary" style="margin-top:18px">
+       Save book
+      </button>
+     </form>
+    </section>
+   </main>
+  </div>
+ </body>
+</html>
