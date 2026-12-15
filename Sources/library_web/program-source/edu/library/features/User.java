@@ -4,6 +4,19 @@ import edu.library.model.LibraryUser;
 
 /** User role and profile display helpers. */
 public class User {
+    private final LibraryUser account;
+
+    public User(LibraryUser account) {
+        if (account == null) {
+            throw new IllegalArgumentException("A user account is required.");
+        }
+        this.account = account;
+    }
+
+    public LibraryUser getAccount() { return account; }
+    public int getUserId() { return account.getUserId(); }
+    public String getName() { return account.getName(); }
+    public String getUsername() { return account.getUsername(); }
     public boolean isValid(LibraryUser user) {
         return user != null && user.getUserId() > 0 && !user.getUsername().isBlank();
     }

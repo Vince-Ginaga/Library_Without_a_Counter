@@ -1,7 +1,7 @@
 book_id,title,author,category,date_created,total_copies,available_copies,damaged_copies
-1,The Diary of a Young Girl,Anne Frank,History,2026-12-15,2,1,0
-2,"Guns, Germs, and Steel",Jared Diamond,History,2026-12-15,3,2,0
-3,The Wright Brothers,David McCullough,History,2026-12-15,2,1,0
+1,The Diary of a Young Girl,Anne Frank,History,2026-12-15,2,2,0
+2,"Guns, Germs, and Steel",Jared Diamond,History,2026-12-15,3,3,0
+3,The Wright Brothers,David McCullough,History,2026-12-15,2,2,0
 4,A People's History of the United States,Howard Zinn,History,2026-12-15,3,3,0
 5,The Silk Roads,Peter Frankopan,History,2026-12-15,2,2,0
 6,A Brief History of Time,Stephen Hawking,Science,2026-12-15,3,3,0
@@ -16,7 +16,7 @@ book_id,title,author,category,date_created,total_copies,available_copies,damaged
 15,The Joy of x,Steven Strogatz,Mathematics,2026-12-15,2,2,0
 16,Java: The Complete Reference,Herbert Schildt,Programming and IT,2026-12-15,3,3,0
 17,Clean Code,Robert C. Martin,Programming and IT,2026-12-15,2,2,0
-18,Python Crash Course,Eric Matthes,Programming and IT,2026-12-15,3,3,0
+18,Python Crash Course,Eric Matthes,Programming and IT,2026-12-15,3,2,0
 19,The Pragmatic Programmer,Andrew Hunt and David Thomas,Programming and IT,2026-12-15,2,2,0
 20,Computer Networking: A Top-Down Approach,James Kurose and Keith Ross,Programming and IT,2026-12-15,3,3,0
 21,The Elements of Style,William Strunk Jr. and E. B. White,Communication,2026-12-15,2,2,0

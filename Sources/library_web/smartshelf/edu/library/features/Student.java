@@ -1,30 +1,28 @@
 package edu.library.features;
 
-import edu.library.model.LibraryUser;
-import edu.library.model.TransactionRecord;
-import edu.library.model.ReservationRecord;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import edu.library.model.LibraryUser;
+import edu.library.model.ReservationRecord;
+import edu.library.model.TransactionRecord;
+
 /** Student-specific operations and visibility rules from the UML diagram. */
-public class Student {
-    private final LibraryUser account;
+public class Student extends User {
 
     public Student(LibraryUser account) {
-        if (account == null || account.isLibrarian()) {
+        super(account);
+        if (account.isLibrarian()) {
             throw new IllegalArgumentException("A student account is required.");
         }
-        this.account = account;
     }
 
-    public LibraryUser getAccount() { return account; }
-    public int getStudentId() { return account.getUserId(); }
-    public String getName() { return account.getName(); }
-    public String getStudentCode() { return account.getUsername(); }
+    public int getStudentId() { return getAccount().getUserId(); }
+    public String getStudentCode() { return getAccount().getUsername(); }
 
     public List<TransactionRecord> viewBorrowingHistory(List<TransactionRecord> records) {
         return records.stream()
-                .filter(record -> record.getUser().getUserId() == account.getUserId())
+                .filter(record -> record.getUser().getUserId() == getAccount().getUserId())
                 .collect(Collectors.toList());
     }
 
@@ -37,7 +35,7 @@ public class Student {
 
     public List<ReservationRecord> viewReservations(List<ReservationRecord> records) {
         return records.stream()
-                .filter(record -> record.getUser().getUserId() == account.getUserId())
+                .filter(record -> record.getUser().getUserId() == getAccount().getUserId())
                 .collect(Collectors.toList());
     }
 
@@ -57,4 +55,8 @@ public class Student {
     }
 
     public String dashboardLabel() { return "Student Dashboard"; }
+
+    private void setAccount(LibraryUser account) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
 }
