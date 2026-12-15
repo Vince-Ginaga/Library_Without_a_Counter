@@ -3,16 +3,16 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <groupId>edu.library</groupId>
+    <artifactId>library-web-ui</artifactId>
+    <version>1.0.0</version>
+
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>3.4.2</version>
         <relativePath/>
     </parent>
-
-    <groupId>edu.library</groupId>
-    <artifactId>library-web-ui</artifactId>
-    <version>1.0.0</version>
 
     <properties>
         <java.version>17</java.version>
@@ -30,6 +30,29 @@
     </dependencies>
 
     <build>
+        <sourceDirectory>smartshelf</sourceDirectory>
+        <resources>
+            <resource>
+                <directory>resources/config-resources</directory>
+                <targetPath>.</targetPath>
+            </resource>
+            <resource>
+                <directory>resources/html</directory>
+                <targetPath>html</targetPath>
+            </resource>
+            <resource>
+                <directory>resources/css</directory>
+                <targetPath>static/css</targetPath>
+            </resource>
+            <resource>
+                <directory>resources/javascript</directory>
+                <targetPath>static/javascript</targetPath>
+            </resource>
+            <resource>
+                <directory>resources/data</directory>
+                <targetPath>data</targetPath>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>

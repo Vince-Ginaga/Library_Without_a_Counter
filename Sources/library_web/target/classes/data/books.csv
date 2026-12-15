@@ -1,1 +1,51 @@
 book_id,title,author,category,date_created,total_copies,available_copies,damaged_copies
+1,The Diary of a Young Girl,Anne Frank,History,2026-12-15,2,2,0
+2,"Guns, Germs, and Steel",Jared Diamond,History,2026-12-15,3,3,0
+3,The Wright Brothers,David McCullough,History,2026-12-15,2,2,0
+4,A People's History of the United States,Howard Zinn,History,2026-12-15,3,3,0
+5,The Silk Roads,Peter Frankopan,History,2026-12-15,2,2,0
+6,A Brief History of Time,Stephen Hawking,Science,2026-12-15,3,3,0
+7,The Selfish Gene,Richard Dawkins,Science,2026-12-15,2,2,0
+8,Cosmos,Carl Sagan,Science,2026-12-15,3,3,0
+9,The Gene: An Intimate History,Siddhartha Mukherjee,Science,2026-12-15,2,2,0
+10,The Immortal Life of Henrietta Lacks,Rebecca Skloot,Science,2026-12-15,3,3,0
+11,How to Solve It,George Pólya,Mathematics,2026-12-15,2,2,0
+12,The Art of Mathematics,Béla Bollobás,Mathematics,2026-12-15,3,3,0
+13,Introduction to Linear Algebra,Gilbert Strang,Mathematics,2026-12-15,2,2,0
+14,Calculus,James Stewart,Mathematics,2026-12-15,3,3,0
+15,The Joy of x,Steven Strogatz,Mathematics,2026-12-15,2,2,0
+16,Java: The Complete Reference,Herbert Schildt,Programming and IT,2026-12-15,3,3,0
+17,Clean Code,Robert C. Martin,Programming and IT,2026-12-15,2,2,0
+18,Python Crash Course,Eric Matthes,Programming and IT,2026-12-15,3,3,0
+19,The Pragmatic Programmer,Andrew Hunt and David Thomas,Programming and IT,2026-12-15,2,2,0
+20,Computer Networking: A Top-Down Approach,James Kurose and Keith Ross,Programming and IT,2026-12-15,3,3,0
+21,The Elements of Style,William Strunk Jr. and E. B. White,Communication,2026-12-15,2,2,0
+22,On Writing Well,William Zinsser,Communication,2026-12-15,3,3,0
+23,Made to Stick,Chip Heath and Dan Heath,Communication,2026-12-15,2,2,0
+24,Talk Like TED,Carmine Gallo,Communication,2026-12-15,3,3,0
+25,The Art of Public Speaking,Stephen Lucas,Communication,2026-12-15,2,2,0
+26,Pride and Prejudice,Jane Austen,Literature,2026-12-15,3,3,0
+27,To Kill a Mockingbird,Harper Lee,Literature,2026-12-15,2,2,0
+28,The Great Gatsby,F. Scott Fitzgerald,Literature,2026-12-15,3,3,0
+29,Noli Me Tangere,José Rizal,Literature,2026-12-15,2,2,0
+30,The Little Prince,Antoine de Saint-Exupéry,Literature,2026-12-15,3,3,0
+31,The Story of Art,E. H. Gombrich,Arts and Culture,2026-12-15,2,2,0
+32,Ways of Seeing,John Berger,Arts and Culture,2026-12-15,3,3,0
+33,The Art Book,Phaidon Editors,Arts and Culture,2026-12-15,2,2,0
+34,A World History of Art,Hugh Honour and John Fleming,Arts and Culture,2026-12-15,3,3,0
+35,Filipino Heritage,Gilda Cordero-Fernando,Arts and Culture,2026-12-15,2,2,0
+36,The Lean Startup,Eric Ries,Business and Economics,2026-12-15,3,3,0
+37,The Intelligent Investor,Benjamin Graham,Business and Economics,2026-12-15,2,2,0
+38,Freakonomics,Steven D. Levitt and Stephen J. Dubner,Business and Economics,2026-12-15,3,3,0
+39,"Thinking, Fast and Slow",Daniel Kahneman,Business and Economics,2026-12-15,2,2,0
+40,The Wealth of Nations,Adam Smith,Business and Economics,2026-12-15,3,3,0
+41,Pedagogy of the Oppressed,Paulo Freire,Education,2026-12-15,2,2,0
+42,How Learning Works,Susan A. Ambrose et al.,Education,2026-12-15,3,3,0
+43,The First Days of School,Harry K. Wong and Rosemary T. Wong,Education,2026-12-15,2,2,0
+44,Mindset,Carol S. Dweck,Education,2026-12-15,3,3,0
+45,The Courage to Teach,Parker J. Palmer,Education,2026-12-15,2,2,0
+46,The World Almanac,Multiple contributors,General Knowledge,2026-12-15,3,3,0
+47,The Book of Why,Judea Pearl and Dana Mackenzie,General Knowledge,2026-12-15,2,2,0
+48,Factfulness,Hans Rosling,General Knowledge,2026-12-15,3,3,0
+49,The Guinness World Records,Guinness World Records,General Knowledge,2026-12-15,2,2,0
+50,The Knowledge Book,National Geographic,General Knowledge,2026-12-15,3,3,0

@@ -1,1 +1,4 @@
 user_id,name,username,password_hash,role
+1,Aldrin Genetia,1234567,pbkdf2$120000$gMPtvS1CInud+9rQKN261A==$p6LtHJW5/QESaJgfGbyes4xGCo3ZjnUR27V+pRNu5dQ=,STUDENT
+2,Vince Gian C. Ginaga,09608407078,pbkdf2$120000$TOw3NXbgO61vOZxpxxmZjA==$+EJ7AwXxBZa5t2h8iSrunafcDvJ3qbvWzwW6Gtvzw6k=,STUDENT
+3,Sean Dio,0908076,pbkdf2$120000$G7ZpeTdU8uZQ817A3Sc4ag==$yHs43kpXWOqnz74O4wgvP+f2VIevcldUyG8nu+heZx8=,STUDENT
