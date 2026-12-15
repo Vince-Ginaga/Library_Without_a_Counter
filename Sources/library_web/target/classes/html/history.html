@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Library Without a Counter
+  </title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+ </head>
+ <body>
+  <div class="app-shell">
+   <aside class="sidebar">
+    <a class="side-logo" href="/dashboard">
+     <span class="brand-mark small">
+      L
+     </span>
+     <span>
+      Library
+      <span class="logo-sub">
+       without a counter
+      </span>
+     </span>
+    </a>
+    <p class="nav-label">
+     Menu
+    </p>
+    <a class="nav" href="/dashboard">
+     ▦
+     <span>
+      Dashboard
+     </span>
+    </a>
+    <a class="nav" href="/books">
+     ▤
+     <span>
+      Book catalogue
+     </span>
+    </a>
+    <a class="nav" href="/history" th:if="${!user.librarian}">
+     ◷
+     <span>
+      Borrowing history
+     </span>
+    </a>
+    <div class="sidebar-bottom">
+     <div class="avatar" th:text="${#strings.substring(user.name,0,1).toUpperCase()}">
+      U
+     </div>
+     <div class="user-mini">
+      <b th:text="${user.name}">
+       User
+      </b>
+      <small th:text="${user.username}">
+       ID
+      </small>
+     </div>
+     <a class="logout" href="/logout">
+      ↗
+     </a>
+    </div>
+   </aside>
+   <main class="main">
+    <header class="topbar">
+     <div>
+      <span class="eyebrow">
+       Your records
+      </span>
+      <h2>
+       Borrowing history
+      </h2>
+     </div>
+    </header>
+    <div class="alert notice" th:if="${param.notice}" th:text="${param.notice[0]}">
+    </div>
+    <section class="page-intro">
+     <div>
+      <h1>
+       Your borrowing activity
+      </h1>
+      <p>
+       View tickets, due dates, and return status.
+      </p>
+     </div>
+    </section>
+    <section class="panel">
+     <div class="empty" th:if="${#lists.isEmpty(history)}">
+      <h3>
+       No borrowing history yet
+      </h3>
+      <a class="primary inline-button" href="/books">
+       Browse books
+      </a>
+     </div>
+     <div class="table-wrap" th:unless="${#lists.isEmpty(history)}">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          Ticket
+         </th>
+         <th>
+          Book
+         </th>
+         <th>
+          Borrowed
+         </th>
+         <th>
+          Due date
+         </th>
+         <th>
+          Returned
+         </th>
+         <th>
+          Status
+         </th>
+         <th>
+          Condition
+         </th>
+         <th>
+          Fee
+         </th>
+         <th>
+          Payment
+         </th>
+         <th>
+          Action
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr th:each="r : ${history}">
+         <td>
+          <a th:href="@{/ticket/{id}(id=${r.transactionId})}" th:text="'TRX-'+${r.transactionId}">
+           Ticket
+          </a>
+         </td>
+         <td th:text="${r.book.title}">
+          Book
+         </td>
+         <td th:text="${r.borrowedOn}">
+          Date
+         </td>
+         <td th:text="${r.dueDate}">
+          Due
+         </td>
+         <td th:text="${r.returnedOn == null?'—':r.returnedOn}">
+          —
+         </td>
+         <td th:text="${r.status}">
+          Status
+         </td>
+         <td th:text="${r.condition}">
+          Condition
+         </td>
+         <td th:text="${r.totalFee &gt; 0 ? '₱'+#numbers.formatDecimal(r.totalFee,1,0) : '₱0'}">
+          ₱0
+         </td>
+         <td>
+          <span th:if="${r.paid}" th:text="'Paid ₱'+${#numbers.formatDecimal(r.paidAmount,1,0)}">
+           Paid
+          </span>
+          <span th:if="${r.paymentRequired and !r.paid}">
+           Not paid
+          </span>
+          <span th:if="${!r.paymentRequired}">
+           No fee
+          </span>
+         </td>
+         <td>
+          <form action="/return" data-confirm="Are you sure you want to request the return of this book?" method="post" th:if="${r.status == 'Borrowed'}">
+           <input name="transactionId" th:value="${r.transactionId}" type="hidden"/>
+           <button class="outline tiny-btn">
+            Request return
+           </button>
+          </form>
+          <span th:if="${r.status == 'Pending Inspection'}">
+           Waiting for librarian
+          </span>
+          <span th:if="${r.status == 'Returned' and r.paymentRequired and !r.paid}">
+           Return inspected
+          </span>
+          <form data-confirm-payment="true" method="post" th:action="@{/fees/{id}/pay(id=${r.transactionId})}" th:attr="data-amount=${#numbers.formatDecimal(r.amountDue,1,0)}" th:if="${r.status == 'Returned' and r.paymentRequired and !r.paid}">
+           <button class="primary tiny-btn">
+            Pay ₱
+            <span th:text="${#numbers.formatDecimal(r.amountDue,1,0)}">
+             50
+            </span>
+           </button>
+          </form>
+          <span th:if="${r.status == 'Returned' and (!r.paymentRequired or r.paid)}">
+           Completed
+          </span>
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section>
+    <p class="hint">
+     An overdue return has a one-time ₱20 fee. A damaged book has a ₱50 fee. If both apply, the total is ₱70. Payment is recorded here for this project demo.
+    </p>
+    <footer>
+     Library Without a Counter
+    </footer>
+   </main>
+  </div>
+  <script defer src="/javascript/history.js"></script>
+ </body>
+</html>
