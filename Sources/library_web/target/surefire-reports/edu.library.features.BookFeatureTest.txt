@@ -1,0 +1,13 @@
+-------------------------------------------------------------------------------
+Test set: edu.library.features.BookFeatureTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.049 s <<< FAILURE! -- in edu.library.features.BookFeatureTest
+edu.library.features.BookFeatureTest.bookFeatureChecksAvailabilityAcrossDifferentBookStates -- Time elapsed: 0.025 s <<< ERROR!
+java.lang.IllegalArgumentException: Invalid book ID or copies.
+	at edu.library.model.Book.<init>(Book.java:16)
+	at edu.library.features.BookFeatureTest.sampleBook(BookFeatureTest.java:12)
+	at edu.library.features.BookFeatureTest.bookFeatureChecksAvailabilityAcrossDifferentBookStates(BookFeatureTest.java:19)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
